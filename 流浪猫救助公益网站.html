@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>流浪猫救助之家 - 温暖每一个生命</title>
+    <script src="https://image.uc.cn/s/uae/g/3n/mos-production/fontawesome-free-7.1.0-web/js/all.min.js"></script>
+    <script src="https://image.uc.cn/s/uae/g/3n/mos-production/0915/3.4.17.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&family=Ma+Shan+Zheng&display=swap');
+        
+        * {
+            font-family: 'Noto Sans SC', sans-serif;
+        }
+        
+        /* 自定义渐变背景 */
+        .gradient-bg {
+            background: linear-gradient(135deg, #fdfd96 0%, #fff8e7 50%, #ffd1dc 100%);
+        }
+        
+        /* 自定义卡片样式 */
+        .custom-card {
+            transition: all 0.3s ease;
+            border-radius: 16px;
+            overflow: hidden;
+        }
+        
+        .custom-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* 步骤条自定义样式 */
+        .timeline-container {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .timeline-container::before {
+            content: '';
+            position: absolute;
+            left: 30px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, #f8a5c2, #fbc2d4, #fce4b3);
+            z-index: 1;
+        }
+        
+        .timeline-item {
+            position: relative;
+            padding-left: 80px;
+            margin-bottom: 40px;
+            z-index: 2;
+        }
+        
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+        
+        .timeline-number {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #ffd1dc, #fdfd96);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.5rem;
+            color: #7c3aed;
+            box-shadow: 0 5px 15px rgba(253, 253, 150, 0.3);
+            border: 4px solid white;
+        }
+        
+        .timeline-content {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border-left: 4px solid #ffd1dc;
+        }
+        
+        /* 图片混排样式 */
+        .story-img-left {
+            float: left;
+            margin-right: 30px;
+            margin-bottom: 15px;
+            border-radius: 12px;
+            max-width: 100%;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .story-img-right {
+            float: right;
+            margin-left: 30px;
+            margin-bottom: 15px;
+            border-radius: 12px;
+            max-width: 100%;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* 响应式调整 */
+        @media (max-width: 768px) {
+            .story-img-left, .story-img-right {
+                float: none;
+                margin: 0 auto 20px auto;
+                display: block;
+                width: 100%;
+            }
+            
+            .timeline-container::before {
+                left: 25px;
+            }
+            
+            .timeline-item {
+                padding-left: 70px;
+            }
+            
+            .timeline-number {
+                width: 50px;
+                height: 50px;
+                font-size: 1.2rem;
+            }
+        }
+        
+        /* 页脚二维码样式 */
+        .qrcode-placeholder {
+            width: 180px;
+            height: 180px;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border: 2px dashed #dee2e6;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #6c757d;
+            transition: all 0.3s ease;
+        }
+        
+        .qrcode-placeholder:hover {
+            background: linear-gradient(135deg, #e9ecef, #dee2e6);
+            border-color: #adb5bd;
+        }
+        
+        /* 自定义按钮样式 */
+        .custom-btn {
+            background: linear-gradient(to right, #ff9a9e, #fad0c4);
+            color: white;
+            font-weight: 600;
+            padding: 12px 28px;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255, 154, 158, 0.3);
+        }
+        
+        .custom-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255, 154, 158, 0.4);
+        }
+        
+        /* 分隔线样式 */
+        .divider {
+            height: 3px;
+            background: linear-gradient(to right, transparent, #ffd1dc, #fdfd96, #ffd1dc, transparent);
+            margin: 40px 0;
+            border-radius: 3px;
+        }
+    </style>
+<script>
+!(function(j,a,g){j.__itrace_conf = {bid: 'kt40h0wl-koyh4af8',rel: '', uid: 'ed9390b0-632a-4ea1-a21d-b65ff083472e' ,  spa: true, plugins:['jserror','interface','perf','resource','flow','blank']};var b = a.createElement("script");var d = a.getElementsByTagName("script")[0];b.type = "text/javascript";b.crossorigin = true;b.async = true;b.onload = function(){j.__itrace && j.__itrace.setReady()};d.parentNode.insertBefore(b,d);b.src = g})(window, document, "https://g.alicdn.com/woodpeckerx/itrace-next/itrace.iife.js")
+</script>
+</head>
+<body class="gradient-bg min-h-screen text-gray-800">
+    <!-- 导航栏 -->
+    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-sm shadow-sm">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-paw text-3xl text-pink-400"></i>
+                    <h1 class="text-2xl font-bold text-purple-800">流浪猫救助之家</h1>
+                </div>
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#story" class="text-gray-700 hover:text-pink-500 font-medium transition">我们的故事</a>
+                    <a href="#process" class="text-gray-700 hover:text-pink-500 font-medium transition">领养流程</a>
+                    <a href="#cats" class="text-gray-700 hover:text-pink-500 font-medium transition">待领养猫咪</a>
+                    <a href="#contact" class="text-gray-700 hover:text-pink-500 font-medium transition">联系我们</a>
+                </nav>
+                <button class="custom-btn hidden md:block">
+                    成为志愿者
+                </button>
+                <button class="md:hidden text-2xl text-purple-800">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 英雄区域 -->
+    <section class="container mx-auto px-4 py-12 md:py-20">
+        <div class="flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 mb-10 md:mb-0">
+                <h2 class="text-4xl md:text-5xl font-bold text-purple-900 mb-6 leading-tight">
+                    给流浪猫一个<span class="text-pink-500">温暖的家</span>
+                </h2>
+                <p class="text-xl text-gray-700 mb-8 leading-relaxed">
+                    我们致力于救助、治疗和安置城市中的流浪猫，帮助它们找到永久的爱心家庭。每一只猫都值得被爱，每一份善意都能改变一个生命。
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <button class="custom-btn">
+                        <i class="fas fa-heart mr-2"></i> 立即领养
+                    </button>
+                    <button class="bg-white text-purple-800 font-semibold py-3 px-6 rounded-full border-2 border-purple-300 hover:bg-purple-50 transition">
+                        <i class="fas fa-hand-holding-usd mr-2"></i> 爱心捐赠
+                    </button>
+                </div>
+            </div>
+            <div class="md:w-1/2 flex justify-center">
+                <div class="relative">
+                    <img src="https://agent.qianwen.com/mos/5de68f39b5994ff3a59dcda2b33a1110/75ef5abd2c6f2c308457646a6f0be669" 
+                         alt="温馨的流浪猫救助场景：志愿者与多只可爱猫咪互动，背景为明亮的救助中心室内环境" 
+                         class="rounded-2xl shadow-2xl w-full max-w-md">
+                    <div class="absolute -bottom-4 -right-4 bg-white p-4 rounded-xl shadow-lg">
+                        <div class="flex items-center">
+                            <div class="bg-pink-100 p-3 rounded-full mr-3">
+                                <i class="fas fa-home text-pink-500 text-xl"></i>
+                            </div>
+                            <div>
+                                <p class="font-bold text-gray-800">已成功领养</p>
+                                <p class="text-2xl font-bold text-purple-700">1,248<span class="text-lg text-gray-600">只</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 分隔线 -->
+    <div class="divider container mx-auto"></div>
+
+    <!-- 我们的故事部分 -->
+    <section id="story" class="container mx-auto px-4 py-12">
+        <div class="text-center mb-12">
+            <h2 class="text-4xl font-bold text-purple-900 mb-4">我们的故事</h2>
+            <p class="text-xl text-gray-600 max-w-3xl mx-auto">从一个小小的善意开始，发展成为城市中流浪猫的希望灯塔</p>
+        </div>
+        
+        <div class="bg-white rounded-2xl shadow-xl p-6 md:p-10 custom-card">
+            <div class="overflow-hidden">
+                <img src="https://agent.qianwen.com/mos/5de68f39b5994ff3a59dcda2b33a1110/5b39a7ebeccf5230a61fcd595f21492c" 
+                     alt="流浪猫救助中心团队合影：多名志愿者穿着统一服装，在救助中心门前与救助的猫咪合影，展现温馨团结的氛围" 
+                     class="story-img-left w-full md:w-1/2">
+                
+                <h3 class="text-2xl font-bold text-purple-800 mb-4">缘起：一个温暖的开始</h3>
+                <p class="text-gray-700 mb-4 leading-relaxed">
+                    2015年的冬天，创始人李女士在路边发现了一只瑟瑟发抖的小猫。这只后来被命名为"暖暖"的小猫改变了她的生活，也成为了"流浪猫救助之家"的起点。
+                </p>
+                <p class="text-gray-700 mb-4 leading-relaxed">
+                    从最初一个人的救助行动，发展到今天拥有<span class="font-bold text-pink-600">50多名核心志愿者</span>、<span class="font-bold text-pink-600">3个临时庇护所</span>和<span class="font-bold text-pink-600">2家合作宠物医院</span>的专业救助组织。我们见证了无数生命的转变。
+                </p>
+                
+                <div class="clear-both mt-8"></div>
+                
+                <img src="https://agent.qianwen.com/mos/5de68f39b5994ff3a59dcda2b33a1110/a8b72e342c2489fca6aa91c12b7ca1ef" 
+                     alt="流浪猫医疗救助过程：兽医正在为一只受伤的流浪猫进行检查和治疗，展现专业的救助场景" 
+                     class="story-img-right w-full md:w-1/2 mt-6">
+                
+                <h3 class="text-2xl font-bold text-purple-800 mb-4 mt-6">使命：不只是救助，更是重生</h3>
+                <p class="text-gray-700 mb-4 leading-relaxed">
+                    我们的工作远不止于喂养和救助。每只来到我们这里的猫咪都会接受全面的健康检查、必要的医疗治疗、绝育手术，并接受基本的社会化训练。
+                </p>
+                <p class="text-gray-700 mb-4 leading-relaxed">
+                    我们坚信，<span class="font-bold text-pink-600">TNR（捕捉-绝育-放归）</span>是控制流浪猫数量的最人道方式。同时，我们会为每一只适合家庭生活的猫咪寻找永久的爱心家庭。
+                </p>
+                
+                <div class="clear-both mt-8"></div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-10">
+                    <div class="bg-pink-50 p-6 rounded-xl text-center">
+                        <div class="text-4xl text-pink-500 mb-3">
+                            <i class="fas fa-hand-holding-heart"></i>
+                        </div>
+                        <h4 class="text-xl font-bold text-purple-800 mb-2">救助第一</h4>
+                        <p class="text-gray-700">无论情况多困难，我们从不放弃任何一只需要帮助的猫</p>
+                    </div>
+                    
+                    <div class="bg-yellow-50 p-6 rounded-xl text-center">
+                        <div class="text-4xl text-yellow-500 mb-3">
+                            <i class="fas fa-home"></i>
+                        </div>
+                        <h4 class="text-xl font-bold text-purple-800 mb-2">科学领养</h4>
+                        <p class="text-gray-700">严格的领养审核流程，确保每只猫找到最合适的家</p>
+                    </div>
+                    
+                    <div class="bg-purple-50 p-6 rounded-xl text-center">
+                        <div class="text-4xl text-purple-500 mb-3">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h4 class="text-xl font-bold text-purple-800 mb-2">社区教育</h4>
+                        <p class="text-gray-700">通过讲座和工作坊，提高公众对流浪动物问题的认识</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 分隔线 -->
+    <div class="divider container mx-auto"></div>
+
+    <!-- 领养流程部分 -->
+    <section id="process" class="container mx-auto px-4 py-12">
+        <div class="text-center mb-12">
+            <h2 class="text-4xl font-bold text-purple-900 mb-4">领养流程</h2>
+            <p class="text-xl text-gray-600 max-w-3xl mx-auto">科学、严谨、负责任的领养流程，确保每只猫咪找到最适合的永久家庭</p>
+        </div>
+        
+        <div class="bg-white rounded-2xl shadow-xl p-6 md:p-10 custom-card">
+            <div class="timeline-container">
+                <!-- 步骤1 -->
+                <div class="timeline-item">
+                    <div class="timeline-number">1</div>
+                    <div class="timeline-content">
+                        <h3 class="text-xl font-bold text-purple-800 mb-2">线上申请</h3>
+                        <p class="text-gray-700">填写详细的领养申请表，告诉我们您的基本情况、养宠经验和对未来宠物的期望。</p>
+                        <div class="mt-3 flex items-center text-sm text-gray-600">
+                            <i class="fas fa-clock text-pink-400 mr-1"></i>
+                            <span>预计时间：15-20分钟</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 步骤2 -->
+                <div class="timeline-item">
+                    <div class="timeline-number">2</div>
+                    <div class="timeline-content">
+                        <h3 class="text-xl font-bold text-purple-800 mb-2">初步审核</h3>
+                        <p class="text-gray-700">我们的工作人员会在3个工作日内审核您的申请，并与您进行电话沟通，了解更详细的情况。</p>
+                        <div class="mt-3 flex items-center text-sm text-gray-600">
+                            <i class="fas fa-user-check text-pink-400 mr-1"></i>
+                            <span>审核重点：动机、经验、家庭环境</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 步骤3 -->
+                <div class="timeline-item">
+                    <div class="timeline-number">3</div>
+                    <div class="timeline-content">
+                        <h3 class="text-xl font-bold text-purple-800 mb-2">猫咪匹配</h3>
+                        <p class="text-gray-700">根据您的情况和偏好，我们为您推荐最适合的待领养猫咪，并安排线下见面。</p>
+                        <div class="mt-3 flex items-center text-sm text-gray-600">
+                            <i class="fas fa-cat text-pink-400 mr-1"></i>
+                            <span>匹配原则：性格、年龄、健康状态</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 步骤4 -->
+                <div class="timeline-item">
+                    <div class="timeline-number">4</div>
+                    <div class="timeline-content">
+                        <h3 class="text-xl font-bold text-purple-800 mb-2">家访评估</h3>
+                        <p class="text-gray-700">志愿者上门拜访，评估您的家庭环境是否适合养猫，并提供养宠安全建议。</p>
+                        <div class="mt-3 flex items-center text-sm text-gray-600">
+                            <i class="fas fa-home text-pink-400 mr-1"></i>
+                            <span>评估重点：安全性、空间、家庭成员态度</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 步骤5 -->
+                <div class="timeline-item">
+                    <div class="timeline-number">5</div>
+                    <div class="timeline-content">
+                        <h3 class="text-xl font-bold text-purple-800 mb-2">签订协议</h3>
+                        <p class="text-gray-700">通过审核后，签订领养协议，明确双方责任，并支付必要的医疗和绝育费用。</p>
+                        <div class="mt-3 flex items-center text-sm text-gray-600">
+                            <i class="fas fa-file-signature text-pink-400 mr-1"></i>
+                            <span>协议内容：照顾责任、回访安排、不退换原则</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 步骤6 -->
+                <div class="timeline-item">
+                    <div class="timeline-number">6</div>
+                    <div class="timeline-content">
+                        <h3 class="text-xl font-bold text-purple-800 mb-2">接猫回家 & 后续回访</h3>
+                        <p class="text-gray-700">接猫咪回家，我们提供新手养猫指南。领养后1、3、6、12个月进行回访跟踪。</p>
+                        <div class="mt-3 flex items-center text-sm text-gray-600">
+                            <i class="fas fa-heart text-pink-400 mr-1"></i>
+                            <span>支持服务：终身咨询、医疗优惠、互助社群</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-12 text-center">
+                <p class="text-gray-700 mb-6">整个流程通常需要<span class="font-bold text-pink-600">7-14天</span>，我们相信严谨的流程是对猫咪和领养家庭的双重负责。</p>
+                <button class="custom-btn">
+                    <i class="fas fa-file-alt mr-2"></i> 开始领养申请
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 分隔线 -->
+    <div class="divider container mx-auto"></div>
+
+    <!-- 页脚 -->
+    <footer id="contact" class="bg-gradient-to-r from-purple-900 to-purple-800 text-white mt-16">
+        <div class="container mx-auto px-4 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <!-- 组织信息 -->
+                <div class="md:col-span-2">
+                    <div class="flex items-center mb-6">
+                        <i class="fas fa-paw text-3xl text-pink-300 mr-3"></i>
+                        <h3 class="text-2xl font-bold">流浪猫救助之家</h3>
+                    </div>
+                    <p class="text-gray-300 mb-6 max-w-md">
+                        我们是一个非营利性流浪猫救助组织，致力于通过救助、治疗、绝育和领养，改善城市流浪猫的生存状况，并为它们寻找永久的爱心家庭。
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="bg-white/10 p-3 rounded-full hover:bg-white/20 transition">
+                            <i class="fab fa-weixin text-xl"></i>
+                        </a>
+                        <a href="#" class="bg-white/10 p-3 rounded-full hover:bg-white/20 transition">
+                            <i class="fab fa-weibo text-xl"></i>
+                        </a>
+                        <a href="#" class="bg-white/10 p-3 rounded-full hover:bg-white/20 transition">
+                            <i class="fab fa-qq text-xl"></i>
+                        </a>
+                        <a href="#" class="bg-white/10 p-3 rounded-full hover:bg-white/20 transition">
+                            <i class="fas fa-envelope text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- 快速链接 -->
+                <div>
+                    <h4 class="text-xl font-bold mb-6 text-pink-200">快速链接</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-300 hover:text-white transition">关于我们</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition">待领养猫咪</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition">成功故事</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition">成为志愿者</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition">捐赠支持</a></li>
+                    </ul>
+                </div>
+                
+                <!-- 联系信息和二维码 -->
+                <div>
+                    <h4 class="text-xl font-bold mb-6 text-pink-200">联系我们</h4>
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-start">
+                            <i class="fas fa-map-marker-alt text-pink-300 mt-1 mr-3"></i>
+                            <span class="text-gray-300">XX市XX区流浪动物救助中心3号楼</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-phone text-pink-300 mr-3"></i>
+                            <span class="text-gray-300">400-123-4567</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-envelope text-pink-300 mr-3"></i>
+                            <span class="text-gray-300">help@straycathome.org</span>
+                        </div>
+                    </div>
+                    
+                    <!-- 二维码占位符 -->
+                    <div class="mt-6">
+                        <h5 class="font-bold mb-3 text-pink-200">关注微信公众号</h5>
+                        <div class="qrcode-placeholder">
+                            <i class="fas fa-qrcode text-4xl mb-3 text-gray-500"></i>
+                            <p class="text-sm font-medium">二维码占位区</p>
+                            <p class="text-xs mt-1">后续可替换为实际二维码</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 版权和免责声明 -->
+            <div class="border-t border-white/20 mt-10 pt-6 text-center text-gray-400 text-sm">
+                <p class="mb-2">© 2026 流浪猫救助之家 版权所有</p>
+                <p class="text-xs italic">本网页仅供交流学习使用，并非领养网站。如有侵权，请联系3298503683@qq.com</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript交互 -->
+    <script>
+        // 简单的移动端菜单切换
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileMenuBtn = document.querySelector('button.md\\:hidden');
+            const navLinks = document.querySelector('nav.hidden');
+            
+            if (mobileMenuBtn && navLinks) {
+                mobileMenuBtn.addEventListener('click', function() {
+                    navLinks.classList.toggle('hidden');
+                    navLinks.classList.toggle('flex');
+                    navLinks.classList.toggle('flex-col');
+                    navLinks.classList.toggle('absolute');
+                    navLinks.classList.toggle('top-16');
+                    navLinks.classList.toggle('left-0');
+                    navLinks.classList.toggle('right-0');
+                    navLinks.classList.toggle('bg-white');
+                    navLinks.classList.toggle('p-4');
+                    navLinks.classList.toggle('shadow-lg');
+                    navLinks.classList.toggle('space-y-4');
+                });
+            }
+            
+            // 平滑滚动到锚点
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                        
+                        // 移动端点击后关闭菜单
+                        if (!navLinks.classList.contains('hidden')) {
+                            mobileMenuBtn.click();
+                        }
+                    }
+                });
+            });
+            
+            // 按钮点击效果
+            document.querySelectorAll('button.custom-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    // 添加点击反馈
+                    this.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        this.style.transform = '';
+                    }, 150);
+                    
+                    // 模拟点击后的行为
+                    const buttonText = this.textContent.trim();
+                    if (buttonText.includes('领养')) {
+                        alert('感谢您的爱心！即将跳转到领养申请表页面。在实际网站中，这里会跳转到正式的申请表。');
+                    } else if (buttonText.includes('志愿者')) {
+                        alert('感谢您愿意成为志愿者！在实际网站中，这里会跳转到志愿者报名页面。');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
